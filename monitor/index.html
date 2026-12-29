@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мониторинг сайтов и данных — Oleg Sparber</title>
+<meta name="description" content="Автоматический мониторинг открытых сайтов, прайсов и источников. Уведомления об изменениях, чистые данные и CSV. Пилот от 15 000 ₽.">
+<meta name="theme-color" content="#008080">
+<link rel="canonical" href="https://gigoctopus.ru/me/monitor/">
+<style>
+:root{--desktop:#008080;--gray:#c0c0c0;--blue:#000080;--ink:#151515;--muted:#505050;--paper:#fff;--line:#b8c5c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:24px 12px 40px;background:var(--desktop);color:var(--ink);font:16px/1.5 Tahoma,Geneva,Arial,sans-serif}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:2px solid #e19100;outline-offset:3px}
+.page{max-width:1080px;margin:auto}
+.window{padding:3px;background:var(--gray);border:2px solid;border-color:#fff #111 #111 #fff;box-shadow:inset -1px -1px #808080}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--blue);color:white;padding:7px 10px;font-size:13px;font-weight:bold;letter-spacing:.03em}
+.titlebar a{color:white;font-weight:normal;white-space:nowrap;letter-spacing:0}
+.sheet{background:var(--paper);margin:3px 0 0;border:1px solid;border-color:#666 #fff #fff #666}
+.hero{padding:clamp(22px,5vw,52px);display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(24px,4vw,48px);align-items:center;border-bottom:1px solid var(--line)}
+.eyebrow,.label{font:700 12px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+h1{font-size:clamp(32px,4.7vw,54px);line-height:1.05;letter-spacing:-.055em;margin:12px 0 21px;color:#0b2525}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.025em;margin:5px 0 16px}
+h3{font-size:18px;line-height:1.25;margin:6px 0}
+p{margin:0 0 12px}
+.lead{font-size:18px}
+.note{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--gray);border:2px solid;border-color:white #111 #111 white;box-shadow:inset -1px -1px #808080;color:var(--ink);font-weight:bold;text-decoration:none;padding:9px 16px;gap:8px}
+.btn.primary{background:var(--blue);color:white;border-color:#9c9cd8 #000040 #000040 #9c9cd8}
+.btn:active{border-color:#111 white white #111}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:23px 0 10px}
+.demo{background:#e5e5e5;border:2px solid;border-color:#fff #444 #444 #fff;padding:3px;box-shadow:8px 8px 0 #dce8e7}
+.demo .titlebar{font-family:'Courier New',monospace}
+.demo-inner{background:#f8faf8;border:1px solid #888;margin:4px;padding:13px}
+.demo-tag{font-size:12px;background:#fff3c1;color:#604400;border:1px solid #bb9c39;padding:3px 7px;display:inline-block;margin-bottom:12px}
+.demo-name{font-size:15px;font-weight:bold}
+.demo-heading{font:13px/1.5 'Courier New',monospace;color:#155a53;margin:4px 0 10px}
+.rows{display:grid;gap:8px;margin:12px 0}
+.row{border:1px solid #bec6c4;background:white;padding:11px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;font-size:13px}
+.row strong{display:block;font-size:14px}
+.row small{color:#555;display:block;font-size:12px;overflow-wrap:anywhere}
+.badge{font-size:11px;font-weight:bold;text-align:center;padding:3px 6px;border:1px solid;white-space:nowrap}
+.down{background:#e0f3db;color:#225818;border-color:#8cbe83}
+.new{background:#deecfc;color:#11477d;border-color:#91b3da}
+.gone{background:#f2e5df;color:#843c27;border-color:#cc9a86}
+.csv{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.55 'Courier New',monospace;padding:9px;background:#e0e9e7;border:1px solid #afbfbc}
+.section{padding:clamp(20px,4vw,40px) clamp(22px,5vw,52px);border-bottom:1px solid var(--line)}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);padding:17px;background:#f8fafa}
+.card-num{font:700 16px 'Courier New',monospace;color:#006560}
+.card p,.proof p{font-size:15px}
+.card p:last-child{margin-bottom:0}
+.proof{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.metrics{background:#f1f7f6;border:1px solid var(--line);padding:18px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.number{font:700 clamp(26px,4vw,40px)/1 'Courier New',monospace;color:#0e514a}
+.metrics small{font-size:12px;display:block;color:#444;margin-top:6px}
+.pilot{display:grid;grid-template-columns:1.08fr .92fr;gap:25px;align-items:start}
+.price{font:700 clamp(30px,5vw,46px)/1.2 'Courier New',monospace;color:#004e49;margin:7px 0}
+ol{margin:10px 0;padding-left:23px}
+li{margin:6px 0;padding-left:3px}
+.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font-size:12px}
+@media(max-width:750px){body{padding:8px}.hero,.proof,.pilot{grid-template-columns:1fr}.columns{grid-template-columns:1fr;gap:9px}.demo{box-shadow:4px 4px 0 #dce8e7}}
+@media(max-width:380px){.hero,.section{padding:18px 14px}.row{grid-template-columns:1fr}.badge{justify-self:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="page window">
+  <header class="titlebar">
+    <span>MONITOR.EXE</span><a href="../">← OLEG.EXE / портфолио</a>
+  </header>
+  <div class="sheet">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Oleg Sparber / Санкт-Петербург / удалённо</div>
+        <h1>Хватит вручную проверять одни и те же сайты.</h1>
+        <p class="lead">Настраиваю мониторинг сайтов, прайсов и Telegram-источников: что появилось, исчезло или изменилось. Нужное приходит вам в Telegram или таблицу.</p>
+        <p>Если данные разбросаны, привожу их к единому формату и убираю дубли. Не ещё одна вкладка, которую надо проверять.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://t.me/osparber">Обсудить в Telegram →</a>
+          <a class="btn" href="#pilot">Пилот от 15 000 ₽</a>
+        </div>
+        <div class="note">Открытые источники или доступ, на который у вас есть разрешение.</div>
+      </div>
+      <aside class="demo" aria-label="Демонстрационные данные мониторинга">
+        <div class="titlebar"><span>changes.log</span><span aria-hidden="true">▣</span></div>
+        <div class="demo-inner">
+          <span class="demo-tag">Условный пример, не данные клиента</span>
+          <div class="demo-name">Запчасти / поставщики</div>
+          <div class="demo-heading">09:00 — найдено 3 изменения</div>
+          <div class="rows">
+            <div class="row"><div><strong>Фильтр А-12</strong><small>Прайс А · 1 490 ₽ → 1 290 ₽</small></div><span class="badge down">−200 ₽</span></div>
+            <div class="row"><div><strong>Ремень R-05</strong><small>Прайс Б · 780 ₽</small></div><span class="badge new">НОВЫЙ</span></div>
+            <div class="row"><div><strong>Крепёж М-8</strong><small>Прайс В · нет в наличии</small></div><span class="badge gone">НЕДОСТУПЕН</span></div>
+          </div>
+          <p class="note">В уведомлении: что изменилось и в каком источнике это проверить.</p>
+          <pre class="csv">источник;артикул;было;стало
+прайс А;А-12;1490;1290
+прайс Б;R-05;—;780</pre>
+        </div>
+      </aside>
+    </section>
+    <section class="section">
+      <div class="label">01 / задачи</div>
+      <h2>Что можно поручить машине</h2>
+      <div class="columns">
+        <article class="card"><div class="card-num">01</div><h3>Цены и ассортимент</h3><p>Следить за изменениями в доступных каталогах и прайс-листах поставщиков.</p></article>
+        <article class="card"><div class="card-num">02</div><h3>Новые объявления</h3><p>Собирать подходящие публикации и предложения из нескольких разрешённых источников в одну подборку.</p></article>
+        <article class="card"><div class="card-num">03</div><h3>Поток постов</h3><p>Выделять из доступных Telegram-публикаций даты, названия, цены и ссылки. Удалять повторные записи.</p></article>
+      </div>
+    </section>
+    <section class="section proof">
+      <div>
+        <div class="label">02 / работающий пример</div>
+        <h2>СПРУТ — афиша Петербурга</h2>
+        <p>Анонсы концертов разбросаны по Telegram-каналам и площадкам, а пишут их в разных форматах. Я собрал собственную афишу: собираю данные, привожу события к общей структуре, убираю дубли и сохраняю ссылки на первоисточники.</p>
+        <a href="https://gigoctopus.ru/">Открыть СПРУТ →</a>
+      </div>
+      <div class="metrics">
+        <div class="numbers">
+          <div><div class="number">11 162</div><small>события</small></div>
+          <div><div class="number">154</div><small>источника</small></div>
+        </div>
+        <p class="note">Исторические данные из <a href="https://github.com/shunitoke/projects#принципы-по-которым-это-сделано">README портфолио</a>, ноябрь 2026 года. Не текущий счётчик.</p>
+      </div>
+    </section>
+    <section class="section pilot" id="pilot">
+      <div>
+        <div class="label">03 / пилот</div>
+        <h2>Проверим на ваших данных</h2>
+        <div class="price">от 15 000 ₽</div>
+        <p>Небольшой пилот: согласуем источники, нужные поля и формат результата. Стоимость зависит от объёма, сложности источников и частоты проверок.</p>
+        <p class="note">Хостинг и платные API, если нужны, считаются отдельно. Источники с запретом на автоматический сбор или без разрешённого доступа не подключаю.</p>
+      </div>
+      <div class="card">
+        <h3>Что прислать для оценки</h3>
+        <ol>
+          <li>Ссылки или примеры файлов.</li>
+          <li>Что именно вас интересует в данных.</li>
+          <li>Куда и как часто присылать результат.</li>
+        </ol>
+        <a class="btn primary" href="https://t.me/osparber">Написать @osparber →</a>
+        <p class="note" style="margin-top:12px;margin-bottom:0">Можно начать с пары ссылок и описания задачи в двух строках.</p>
+      </div>
+    </section>
+  </div>
+  <footer class="bottom"><span>MONITOR.EXE / Oleg Sparber</span><span><a href="mailto:shunitoke@gmail.com">shunitoke@gmail.com</a> · <a href="../">Портфолио</a></span></footer>
+</main>
+</body>
+</html>
